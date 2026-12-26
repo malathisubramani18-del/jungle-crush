@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jungle Crush – Match-3 Fruit Puzzle | SVM GAMES</title>
+<meta name="description" content="Jungle Crush is a bright match-3 puzzle adventure: swap juicy jungle fruits, break the ice and blast colour bomb combos across 1500+ levels. Free on Google Play.">
+<link rel="icon" href="images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Luckiest+Guy&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --leaf: #3f9a2a; --leaf-dark: #1f5a12; --wood: #8a4f1f; --wood-light: #c98a4a;
+    --cream: #fff6e6; --ink: #4a2e1a; --sun: #ffcf3a; --orange: #ff8a1f;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: "Fredoka", system-ui, sans-serif; color: var(--ink); background: #2c6b10; }
+  a { color: inherit; }
+
+  /* top bar */
+  .nav { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between;
+         padding: 10px 22px; background: linear-gradient(#9a5a26, #7a4319); border-bottom: 4px solid #5a300f;
+         box-shadow: 0 3px 10px rgba(0,0,0,.25); }
+  .nav .brand { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 700; font-size: 1.15rem; text-decoration: none; }
+  .nav .brand img { width: 40px; height: 40px; border-radius: 10px; }
+  .nav .links a { color: #ffe9c4; text-decoration: none; font-weight: 600; margin-left: 20px; }
+  .nav .links a:hover { color: #fff; }
+
+  /* hero */
+  .hero { position: relative; min-height: 88vh; display: grid; place-items: center; text-align: center; padding: 50px 20px 70px;
+          background: url(images/jungle_bg.jpg) center 35% / cover no-repeat; }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(0,0,0,.05), rgba(20,50,5,.45)); }
+  .hero > div { position: relative; z-index: 1; max-width: 760px; }
+  .hero .logo { width: min(520px, 88vw); filter: drop-shadow(0 10px 18px rgba(0,0,0,.35)); }
+  .hero p { color: #fff; font-size: 1.35rem; font-weight: 600; text-shadow: 0 2px 6px rgba(0,0,0,.6); margin: 14px auto 26px; max-width: 600px; }
+  .play-btn { display: inline-flex; align-items: center; gap: 12px; padding: 16px 30px; border-radius: 18px; text-decoration: none;
+              font-family: "Luckiest Guy", "Fredoka", sans-serif; font-size: 1.6rem; letter-spacing: 1px; color: #fff;
+              background: linear-gradient(#7ed43f, #3f9a2a); border: 4px solid #fff3d0; box-shadow: 0 6px 0 #2a6a12, 0 10px 22px rgba(0,0,0,.35);
+              transition: transform .12s; }
+  .play-btn:hover { transform: translateY(-2px); }
+  .play-btn svg { width: 30px; height: 30px; }
+  .play-btn small { display: block; font-family: "Fredoka", sans-serif; font-size: .8rem; letter-spacing: 0; opacity: .9; text-align: left; }
+  .badges { margin-top: 18px; color: #fff; font-weight: 600; text-shadow: 0 1px 4px rgba(0,0,0,.6); }
+  .badges span { display: inline-block; margin: 4px 8px; padding: 4px 12px; background: rgba(0,0,0,.35); border-radius: 999px; }
+
+  /* sections */
+  section { padding: 64px 20px; }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  h2 { font-family: "Luckiest Guy", "Fredoka", sans-serif; font-weight: 400; letter-spacing: 1px; font-size: 2.3rem; text-align: center; margin: 0 0 10px; }
+  .lead { text-align: center; font-size: 1.1rem; max-width: 640px; margin: 0 auto 38px; }
+
+  .features { background: var(--cream); }
+  .features h2 { color: var(--leaf-dark); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
+  .card { background: #fff; border: 4px solid var(--wood-light); border-radius: 22px; padding: 22px; box-shadow: 0 6px 0 #e6c79c; }
+  .card .ic { width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; font-size: 1.8rem; margin-bottom: 10px; }
+  .card h3 { margin: 0 0 6px; font-size: 1.2rem; }
+  .card p { margin: 0; line-height: 1.5; }
+
+  .shots { background: linear-gradient(#3f9a2a, #245f10); color: #fff; }
+  .shots .lead { color: #e8ffd8; }
+  .strip { display: flex; gap: 18px; overflow-x: auto; padding: 6px 4px 18px; scroll-snap-type: x mandatory; justify-content: safe center; }
+  .strip img { width: 230px; flex: 0 0 auto; border-radius: 22px; border: 5px solid #fff3d0; box-shadow: 0 10px 24px rgba(0,0,0,.35); scroll-snap-align: center; }
+
+  .how { background: var(--cream); }
+  .how h2 { color: var(--wood); }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; counter-reset: s; }
+  .step { position: relative; padding: 20px 20px 20px 72px; background: #fff; border-radius: 20px; border: 3px dashed var(--wood-light); }
+  .step::before { counter-increment: s; content: counter(s); position: absolute; left: 18px; top: 18px; width: 40px; height: 40px; border-radius: 50%;
+                  background: var(--orange); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 1.2rem; }
+  .step b { display: block; margin-bottom: 4px; }
+
+  .cta { text-align: center; background: url(images/jungle_bg.jpg) center 70% / cover; position: relative; }
+  .cta::before { content: ""; position: absolute; inset: 0; background: rgba(25,60,8,.55); }
+  .cta > * { position: relative; }
+  .cta h2 { color: #fff; text-shadow: 0 3px 8px rgba(0,0,0,.5); }
+
+  footer { background: #1b3d0a; color: #d8f0c8; text-align: center; padding: 30px 20px; font-size: .95rem; }
+  footer a { color: #fff; margin: 0 10px; }
+  footer .small { opacity: .75; margin-top: 10px; font-size: .85rem; }
+
+  @media (max-width: 600px) {
+    .nav .links a { margin-left: 12px; font-size: .9rem; }
+    .nav .brand span { display: none; }
+    .hero p { font-size: 1.1rem; }
+    h2 { font-size: 1.8rem; }
+    .strip { justify-content: flex-start; }
+    .strip img { width: 200px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="brand" href="#top"><img src="images/icon.png" alt="Jungle Crush icon"><span>Jungle Crush</span></a>
+  <div class="links">
+    <a href="#features">Features</a>
+    <a href="#screens">Screenshots</a>
+    <a href="privacy.html">Privacy</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div>
+    <img class="logo" src="images/logo.png" alt="Jungle Crush">
+    <p>Swap juicy jungle fruits, break the ice and blast colour bomb combos in a bright match-3 adventure.</p>
+    <a class="play-btn" href="https://play.google.com/store/apps/details?id=com.junglecrush.game" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M4 2.6c-.3.3-.5.8-.5 1.4v16c0 .6.2 1.1.5 1.4l9-9.4L4 2.6zm10.4 10.8 2.6 2.7-11.3 6.4 8.7-9.1zm3.8-4.4 3 1.7c.9.5.9 1.8 0 2.3l-3 1.7-2.9-3 2.9-2.7zM5.7 1.5 17 7.9l-2.6 2.7-8.7-9.1z"/></svg>
+      <span><small>GET IT ON</small>Google Play</span>
+    </a>
+    <div class="badges"><span>Free to play</span><span>Plays offline</span><span>1500+ levels</span></div>
+  </div>
+</header>
+
+<section class="features" id="features">
+  <div class="wrap">
+    <h2>Why players love it</h2>
+    <p class="lead">Quick to learn, satisfying to master: a relaxing puzzle you can pick up any time.</p>
+    <div class="grid">
+      <div class="card"><div class="ic" style="background:#ffe7a8">🍌</div><h3>Juicy fruit matching</h3><p>Line up three or more bananas, cherries, oranges, berries and grapes to clear the board.</p></div>
+      <div class="card"><div class="ic" style="background:#ffd3c2">💥</div><h3>Powerful combos</h3><p>Match four or five to make striped fruits, wrapped fruits and the rainbow colour bomb, then mix them for huge blasts.</p></div>
+      <div class="card"><div class="ic" style="background:#cdeeff">🧊</div><h3>Break the ice</h3><p>Smash ice tiles, collect fruit and reach score goals across ever-changing levels.</p></div>
+      <div class="card"><div class="ic" style="background:#d9f5c6">🗺️</div><h3>1500+ levels</h3><p>Hand-made early levels, then hundreds of new boards in 195 different shapes. There's always another puzzle.</p></div>
+      <div class="card"><div class="ic" style="background:#eadcff">🔨</div><h3>Handy boosters</h3><p>Hammer, shuffle, Rainbow Bloom and +5 moves: one free use of each in every level.</p></div>
+      <div class="card"><div class="ic" style="background:#ffe1ef">📶</div><h3>Play anywhere</h3><p>No account and no purchases. Jump straight in, online or offline.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="shots" id="screens">
+  <div class="wrap">
+    <h2>Take a look</h2>
+    <p class="lead">Bright jungle worlds, satisfying effects and boards that keep changing.</p>
+    <div class="strip">
+      <img src="images/shot1.jpg" alt="Jungle Crush main menu">
+      <img src="images/shot2.jpg" alt="Colour bomb blast">
+      <img src="images/shot3.jpg" alt="Striped and wrapped fruit combo">
+      <img src="images/shot4.jpg" alt="Wrapped fruit explosion">
+      <img src="images/shot5.jpg" alt="Level map">
+    </div>
+  </div>
+</section>
+
+<section class="how">
+  <div class="wrap">
+    <h2>How to play</h2>
+    <p class="lead">Three simple steps, endless fun.</p>
+    <div class="steps">
+      <div class="step"><b>Swap</b>Swap two neighbouring fruits to make a line of three or more.</div>
+      <div class="step"><b>Combine</b>Make bigger matches to create special fruits, and swap two specials together for a mega blast.</div>
+      <div class="step"><b>Win</b>Reach the level goal before you run out of moves and earn up to three stars.</div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>Ready for the jungle?</h2>
+  <a class="play-btn" href="https://play.google.com/store/apps/details?id=com.junglecrush.game" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M4 2.6c-.3.3-.5.8-.5 1.4v16c0 .6.2 1.1.5 1.4l9-9.4L4 2.6zm10.4 10.8 2.6 2.7-11.3 6.4 8.7-9.1zm3.8-4.4 3 1.7c.9.5.9 1.8 0 2.3l-3 1.7-2.9-3 2.9-2.7zM5.7 1.5 17 7.9l-2.6 2.7-8.7-9.1z"/></svg>
+    <span><small>GET IT ON</small>Google Play</span>
+  </a>
+</section>
+
+<footer>
+  <div><a href="privacy.html">Privacy Policy</a> · <a href="mailto:fruitsortsupport@gmail.com">Contact</a> · <a href="https://play.google.com/store/apps/details?id=com.junglecrush.game" target="_blank" rel="noopener">Google Play</a></div>
+  <div class="small">© 2026 SVM GAMES. Jungle Crush is free to play and contains ads. Google Play is a trademark of Google LLC.</div>
+</footer>
+
+</body>
+</html>
